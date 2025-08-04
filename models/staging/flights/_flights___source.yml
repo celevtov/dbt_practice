@@ -1,0 +1,18 @@
+sources:
+    - name: demo_src
+      description: Данные по авиа перелетам
+      database: dwh_flight
+      schema: demo_src
+      tables:
+        - name: aircrafts
+          description: Модели самолетов
+          columns:
+            - name: aircraft_code
+              description: code of model aircraft
+            - name: model
+              description: Model name
+            - name: range
+        - name: airports
+          description: Airports
+        - name: seats
+          description: Места в самолете
