@@ -13,6 +13,39 @@ sources:
               description: Model name
             - name: range
         - name: airports
-          description: Airports
+          description: Airports 
+          columns:
+            - name: airport_code
+              description: Код Аэропорта
+            - name: airport_name
+              description: Название аэропорта
+            - name: city
+              description: Город, в котором находится аэропорт
+            - name: coordinates
+              description: Координаты, по которым находится аэропорт
+            - name: timezone
+              description: Таймзона в которой находится аэропорт
         - name: seats
           description: Места в самолете
+          columns:
+            - name: aircraft_code
+              description:  Код модели самолета
+            - name: seat_no
+              description: Номер места         
+            - name: fare_conditions
+              description: Тип места - бизнес, эконом и так далее 
+        - name: bookings
+          columns:
+            - name: book_ref
+            - name: book_date
+            - name: total_amount
+          freshness: 
+            warn_after:
+              count: 6
+              period: hour
+            error_after:
+              count: 10000
+              period: day
+            filter: current_timestamp::date - book_date::date<30000
+          loaded_at_field: book_date::timestamp
+ 
